@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empowering Farmers - Value Added Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Arial', sans-serif; margin:0; background:#f0f8f0; }
+        #loginPage { 
+            background: linear-gradient(rgba(0,100,0,0.92), rgba(0,50,0,0.9)), 
+                        url('https://img.freepik.com/free-photo/harvesting-season-village_1417-1342.jpg') center/cover; 
+            height:100vh; display:flex; align-items:center; color:white; text-align:center;
+        }
+        .card { box-shadow:0 10px 30px rgba(0,0,0,0.3); }
+        .upi-btn { background:#ff6b00; color:white; font-weight:bold; }
+        .upi-btn:hover { background:#e65a00; }
+        nav { background:#006400 !important; }
+        .admin-only { display:none; }
+        .farmer-only { display:none; }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-4">Empowering Farmers Through<br>Value-Added Agricultural Products</h1>
+        <p class="lead mb-5">Fueling Rural Entrepreneurship | Sweets | Fruits | Vegetables</p>
+
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card p-5 bg-light">
+                    <h2 class="text-success text-center mb-4">LOGIN</h2>
+                    <input type="text" id="user" class="form-control mb-3" placeholder="Username">
+                    <input type="password" id="pass" class="form-control mb-4" placeholder="Password">
+                    <button onclick="login()" class="btn btn-success btn-lg w-100">LOGIN</button>
+                    <hr>
+                    <small class="text-dark">
+                        <b>Admin →</b> admin / admin123<br>
+                        <b>Farmer →</b> farmer / 123
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN SITE -->
+<div id="mainSite" style="display:none;">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold">Farmer Empowerment Hub</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#home">Home</a>
+                <a class="nav-link" href="#products">All Products</a>
+                <a class="nav-link" href="#fruits">Fruits</a>
+                <a class="nav-link" href="#veg">Vegetables</a>
+                <a class="nav-link" href="#sweets">Sweets</a>
+                <a class="nav-link" href="#about">About</a>
+                <button class="btn btn-outline-light btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FARMER ONLY: Add Product Button -->
+    <div class="container text-center my-4 farmer-only" id="addBtn">
+        <button class="btn btn-primary btn-lg" onclick="addProduct()">+ ADD NEW PRODUCT</button>
+    </div>
+
+    <!-- ALL PRODUCTS -->
+    <div id="products" class="container my-5">
+        <h2 class="text-center text-success mb-5">Our Products</h2>
+        <div class="row g-4" id="productList">
+            <!-- Products will be loaded by JS -->
+        </div>
+    </div>
+
+    <!-- EXTRA FRUITS & VEGETABLES (Admin Only) -->
+    <div id="fruits" class="container my-5 admin-only">
+        <h2 class="text-center text-danger">Fresh Fruits (Admin View)</h2>
+        <div class="row g-4">
+            <div class="col-md-3"><div class="card"><img src="https://images.unsplash.com/photo-1601004890684-d8cbf6436b3f" height="200" class="card-img-top"><div class="p-3 text-center"><h5>Mango</h5><h5>₹300/doz</h5><button class="upi-btn btn w-100" onclick="pay(300,'Mango')">Pay</button></div></div></div>
+            <div class="col-md-3"><div class="card"><img src="https://images.unsplash.com/photo-1580052614034-c55d20bfee3b" height="200"><div class="p-3 text-center"><h5>Guava</h5><h5>₹80/kg</h5><button class="upi-btn btn" onclick="pay(80,'Guava')">Pay</button></div></div></div>
+            <div class="col-md-3"><div class="card"><img src="https://images.unsplash.com/photo-1571575173700-afb9492e6a50" height="200"><div class="p-3 text-center"><h5>Pomegranate</h5><h5>₹200/kg</h5><button class="upi-btn btn" onclick="pay(200,'Pomegranate')">Pay</button></div></div></div>
+            <div class="col-md-3"><div class="card"><img src="https://images.unsplash.com/photo-1560026300-16e90a3c04c9" height="200"><div class="p-3 text-center"><h5>Papaya</h5><h5>₹60/kg</h5><button class="upi-btn btn" onclick="pay(60,'Papaya')">Pay</button></div></div></div>
+        </div>
+    </div>
+
+    <div id="veg" class="container my-5 admin-only">
+        <h2 class="text-center text-success">Fresh Vegetables (Admin View)</h2>
+        <div class="row g-4">
+            <div class="col-md-3"><div class="card"><img src="https://images.unsplash.com/photo-1607305387299-a3d9611d4694" height="200"><div class="p-3 text-center"><h5>Tomato</h5><h5>₹40/kg</h5><button class="upi-btn btn" onclick="pay(40,'Tomato')">Pay</button></div></div></div>
+            <div class="col-md-3"><div class="card"><img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37" height="200"><div class="p-3 text-center"><h5>Ladies Finger</h5><h5>₹70/kg</h5><button class="upi-btn btn" onclick="pay(70,'Bhindi')">Pay</button></div></div></div>
+            <div class="col-md-3"><div class="card"><img src="https://images.unsplash.com/photo-1518841750424-3acd327173d7" height="200"><div class="p-3 text-center"><h5>Brinjal</h5><h5>₹50/kg</h5><button class="upi-btn btn" onclick="pay(50,'Brinjal')">Pay</button></div></div></div>
+        </div>
+    </div>
+
+    <!-- SWEETS -->
+    <div id="sweets" class="container my-5">
+        <h2 class="text-center text-danger">Homemade Sweets</h2>
+        <div class="row g-4">
+            <div class="col-md-4"><div class="card"><img src="https://www.cookwithmanali.com/wp-content/uploads/2020/10/Besan-Ladoo-500x500.jpg" height="220"><div class="card-body text-center"><h5>Besan Laddu</h5><h4>₹350/kg</h4><button class="upi-btn btn w-100" onclick="pay(350,'Besan Laddu')">Pay</button></div></div></div>
+            <div class="col-md-4"><div class="card"><img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2021/10/mysore-pak-recipe-500x500.jpg" height="220"><div class="card-body text-center"><h5>Mysore Pak</h5><h4>₹480/kg</h4><button class="upi-btn btn w-100" onclick="pay(480,'Mysore Pak')">Pay</button></div></div></div>
+            <div class="col-md-4"><div class="card"><img src="https://www.archanaskitchen.com/images/archanaskitchen/Indian_Sweets_Mithai/Kaju_katli_recipe-2.jpg" height="220"><div class="card-body text-center"><h5>Kaju Katli</h5><h4>₹650/kg</h4><button class="upi-btn btn w-100" onclick="pay(650,'Kaju Katli')">Pay</button></div></div></div>
+        </div>
+    </div>
+
+    <div id="about" class="bg-light py-5 text-center">
+        <div class="container">
+            <h2>About Project</h2>
+            <p class="lead col-md-8 mx-auto">
+                Helping farmers sell sweets, jaggery, pickles, fresh fruits & vegetables directly. 
+                No middleman. 100% profit to farmer!
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+let products = [
+    {title:"Tamato", price:180, img:""},
+    {title:"Rice Bag", price:220, img:"https://stock.adobe.com/in/search?k=rice+bag"},
+    {title:"Kaju Katli", price:650, img:"https://www.archanaskitchen.com/images/archanaskitchen/Indian_Sweets_Mithai/Kaju_katli_recipe-2.jpg"},
+    {title:"Besan Laddu", price:350, img:"https://www.cookwithmanali.com/wp-content/uploads/2020/10/Besan-Ladoo-500x500.jpg"}
+];
+
+let currentUser = "";
+
+function login() {
+    let u = document.getElementById('user').value.trim().toLowerCase();
+    let p = document.getElementById('pass').value;
+
+    if (u === "admin" && p === "admin123") {
+        currentUser = "admin";
+        document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'block');
+        loadProducts();
+    }
+    else if (u === "farmer" && p === "123") {
+        currentUser = "farmer";
+        document.getElementById('addBtn').style.display = 'block';
+        loadProducts();
+    }
+    else {
+        alert("Wrong! Try: admin/admin123 or farmer/123");
+        return;
+    }
+
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('mainSite').style.display = 'block';
+    window.scrollTo(0,0);
+}
+
+function loadProducts() {
+    let list = document.getElementById('productList');
+    list.innerHTML = "";
+    products.forEach(p => {
+        list.innerHTML += `
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow">
+                    <img src="${p.img}" class="card-img-top" style="height:220px;object-fit:cover;">
+                    <div class="card-body text-center">
+                        <h5>${p.title}</h5>
+                        <h4 class="text-success">₹${p.price}</h4>
+                        <button class="upi-btn btn w-100" onclick="pay(${p.price},'${p.title}')">Pay via UPI</button>
+                    </div>
+                </div>
+            </div>`;
+    });
+}
+
+function addProduct() {
+    if(currentUser !== "farmer") return alert("Only farmers can add!");
+    let title = prompt("Product Name:");
+    let price = prompt("Price:");
+    let img = prompt("Image URL:", "https://images.unsplash.com/photo-1508739773434-c26b3d09e071");
+
+    if(title && price) {
+        products.push({title, price: parseInt(price), img});
+        loadProducts();
+        alert("Product added successfully!");
+    }
+}
+
+function pay(amt, item) {
+    let upi = prompt("Enter your UPI ID:", "yourname@oksbi");
+    if(!upi) return;
+
+    let url = `upi://pay?pa=${upi}&pn=FarmerHub&am=${amt}&cu=INR&tn=${item}`;
+    let qr = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(url)}`;
+
+    let win = window.open('', '_blank');
+    win.document.write(`
+        <center style="padding:50px">
+            <h2>Pay ₹${amt}</h2>
+            <p>${item}</p>
+            <img src="${qr}">
+            <br><br>
+            <a href="${url}" style="background:#ff6b00;color:white;padding:20px 40px;border-radius:12px;text-decoration:none;font-size:20px">
+                Open UPI App
+            </a>
+        </center>`);
+}
+
+function logout() { location.reload(); }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
